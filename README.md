@@ -6,7 +6,7 @@
 - 🟥 **未解锁 / 被封** → 整块红色背景，`content` 显示原因（如“仅香港”“IP 被封”）
 - ⬜️ **超时 / 异常** → 灰色背景
 
-支持服务：**Netflix、Disney+、YouTube Premium、YouTube 主站、Spotify、ChatGPT、Claude、TikTok、Gemini、X (Twitter)**。
+支持服务：**ChatGPT、Claude、Gemini**（AI 检测在前）、**Netflix、Disney+、YouTube Premium、YouTube 主站、Spotify、TikTok、X (Twitter)**（流媒体在后）。
 
 检测逻辑移植自 [MediaUnlockTest](https://github.com/HsukqiLee/MediaUnlockTest) 的 Go 实现
 （`pkg/providers/*.go`），并改写为 Stash 的 JavaScript 脚本。

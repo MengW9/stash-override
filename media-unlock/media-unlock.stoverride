@@ -2,49 +2,14 @@ name: '📺 流媒体解锁检测'
 desc: |-
   在「第三方服务」面板中为每个服务显示一个折叠 Tile：解锁=绿色背景，未解锁=红色背景，灰色=检测失败，
   content 显示解锁地区。
-  服务：Netflix / Disney+ / YouTube Premium / YouTube 主站 / Spotify / ChatGPT / Claude / TikTok / Gemini / X。
+  服务：ChatGPT / Claude / Gemini / Netflix / Disney+ / YouTube Premium / YouTube 主站 / Spotify / TikTok / X。
   测试逻辑移植自 MediaUnlockTest（见 README）。
 author: 'you'
 category: '📺 Media'
 icon: 'play.tv.fill'
-version: '0.7.1'
+version: '0.7.2'
 
 tiles:
-  - name: media-netflix
-    collapsed: true
-    title: Netflix
-    content: 检测中…
-    icon: play.tv.fill
-    backgroundColor: '#8E8E93'
-    argument: '{"service":"netflix"}'
-  - name: media-disney
-    collapsed: true
-    title: Disney+
-    content: 检测中…
-    icon: sparkles
-    backgroundColor: '#8E8E93'
-    argument: '{"service":"disney"}'
-  - name: media-youtube
-    collapsed: true
-    title: YouTube Premium
-    content: 检测中…
-    icon: play.rectangle.fill
-    backgroundColor: '#8E8E93'
-    argument: '{"service":"youtube"}'
-  - name: media-youtube-main
-    collapsed: true
-    title: YouTube 主站
-    content: 检测中…
-    icon: globe
-    backgroundColor: '#8E8E93'
-    argument: '{"service":"youtube-main"}'
-  - name: media-spotify
-    collapsed: true
-    title: Spotify
-    content: 检测中…
-    icon: music.note
-    backgroundColor: '#8E8E93'
-    argument: '{"service":"spotify"}'
   - name: media-chatgpt
     collapsed: true
     title: ChatGPT
@@ -52,6 +17,7 @@ tiles:
     icon: bubble.left.and.bubble.right.fill
     backgroundColor: '#8E8E93'
     argument: '{"service":"chatgpt"}'
+
   - name: media-claude
     collapsed: true
     title: Claude
@@ -59,13 +25,6 @@ tiles:
     icon: text.bubble.fill
     backgroundColor: '#8E8E93'
     argument: '{"service":"claude"}'
-  - name: media-tiktok
-    collapsed: true
-    title: TikTok
-    content: 检测中…
-    icon: play.square.stack
-    backgroundColor: '#8E8E93'
-    argument: '{"service":"tiktok"}'
 
   - name: media-gemini
     collapsed: true
@@ -74,6 +33,55 @@ tiles:
     icon: wand.and.stars
     backgroundColor: '#8E8E93'
     argument: '{"service":"gemini"}'
+
+  - name: media-netflix
+    collapsed: true
+    title: Netflix
+    content: 检测中…
+    icon: play.tv.fill
+    backgroundColor: '#8E8E93'
+    argument: '{"service":"netflix"}'
+
+  - name: media-disney
+    collapsed: true
+    title: Disney+
+    content: 检测中…
+    icon: sparkles
+    backgroundColor: '#8E8E93'
+    argument: '{"service":"disney"}'
+
+  - name: media-youtube
+    collapsed: true
+    title: YouTube Premium
+    content: 检测中…
+    icon: play.rectangle.fill
+    backgroundColor: '#8E8E93'
+    argument: '{"service":"youtube"}'
+
+  - name: media-youtube-main
+    collapsed: true
+    title: YouTube 主站
+    content: 检测中…
+    icon: globe
+    backgroundColor: '#8E8E93'
+    argument: '{"service":"youtube-main"}'
+
+  - name: media-spotify
+    collapsed: true
+    title: Spotify
+    content: 检测中…
+    icon: music.note
+    backgroundColor: '#8E8E93'
+    argument: '{"service":"spotify"}'
+
+  - name: media-tiktok
+    collapsed: true
+    title: TikTok
+    content: 检测中…
+    icon: play.square.stack
+    backgroundColor: '#8E8E93'
+    argument: '{"service":"tiktok"}'
+
   - name: media-x
     collapsed: true
     title: X (Twitter)
@@ -83,33 +91,33 @@ tiles:
     argument: '{"service":"x"}'
 
 script-providers:
-  media-netflix:
-    url: https://raw.githubusercontent.com/MengW9/stash-override/main/media-unlock/media-unlock.js?v=0.7.1
-    interval: 21600
-  media-disney:
-    url: https://raw.githubusercontent.com/MengW9/stash-override/main/media-unlock/media-unlock.js?v=0.7.1
-    interval: 21600
-  media-youtube:
-    url: https://raw.githubusercontent.com/MengW9/stash-override/main/media-unlock/media-unlock.js?v=0.7.1
-    interval: 21600
-  media-youtube-main:
-    url: https://raw.githubusercontent.com/MengW9/stash-override/main/media-unlock/media-unlock.js?v=0.7.1
-    interval: 21600
-  media-spotify:
-    url: https://raw.githubusercontent.com/MengW9/stash-override/main/media-unlock/media-unlock.js?v=0.7.1
-    interval: 21600
   media-chatgpt:
-    url: https://raw.githubusercontent.com/MengW9/stash-override/main/media-unlock/media-unlock.js?v=0.7.1
+    url: https://raw.githubusercontent.com/MengW9/stash-override/main/media-unlock/media-unlock.js?v=0.7.2
     interval: 21600
   media-claude:
-    url: https://raw.githubusercontent.com/MengW9/stash-override/main/media-unlock/media-unlock.js?v=0.7.1
-    interval: 21600
-  media-tiktok:
-    url: https://raw.githubusercontent.com/MengW9/stash-override/main/media-unlock/media-unlock.js?v=0.7.1
+    url: https://raw.githubusercontent.com/MengW9/stash-override/main/media-unlock/media-unlock.js?v=0.7.2
     interval: 21600
   media-gemini:
-    url: https://raw.githubusercontent.com/MengW9/stash-override/main/media-unlock/media-unlock.js?v=0.7.1
+    url: https://raw.githubusercontent.com/MengW9/stash-override/main/media-unlock/media-unlock.js?v=0.7.2
+    interval: 21600
+  media-netflix:
+    url: https://raw.githubusercontent.com/MengW9/stash-override/main/media-unlock/media-unlock.js?v=0.7.2
+    interval: 21600
+  media-disney:
+    url: https://raw.githubusercontent.com/MengW9/stash-override/main/media-unlock/media-unlock.js?v=0.7.2
+    interval: 21600
+  media-youtube:
+    url: https://raw.githubusercontent.com/MengW9/stash-override/main/media-unlock/media-unlock.js?v=0.7.2
+    interval: 21600
+  media-youtube-main:
+    url: https://raw.githubusercontent.com/MengW9/stash-override/main/media-unlock/media-unlock.js?v=0.7.2
+    interval: 21600
+  media-spotify:
+    url: https://raw.githubusercontent.com/MengW9/stash-override/main/media-unlock/media-unlock.js?v=0.7.2
+    interval: 21600
+  media-tiktok:
+    url: https://raw.githubusercontent.com/MengW9/stash-override/main/media-unlock/media-unlock.js?v=0.7.2
     interval: 21600
   media-x:
-    url: https://raw.githubusercontent.com/MengW9/stash-override/main/media-unlock/media-unlock.js?v=0.7.1
+    url: https://raw.githubusercontent.com/MengW9/stash-override/main/media-unlock/media-unlock.js?v=0.7.2
     interval: 21600

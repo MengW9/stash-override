@@ -27,7 +27,7 @@
 
 ## 工作原理
 
-一个覆写里声明 8 块 `collapsed: true` 的 Tile（`media-netflix`、`media-disney`、…），
+一个覆写里声明 10 块 `collapsed: true` 的 Tile（`media-netflix`、`media-disney`、…），
 全部指向同一个脚本 `media-unlock.js`，脚本通过两种方式确定当前要测哪个服务：
 
 1. Tile 的 `argument`：`{"service":"netflix"}`
@@ -65,7 +65,7 @@
 ## 文件
 
 ```
-media-unlock/media-unlock.stoverride   # 覆写声明：8 块折叠 Tile + 8 个 script-providers
+media-unlock/media-unlock.stoverride   # 覆写声明：10 块折叠 Tile + 10 个 script-providers
 media-unlock/media-unlock.js           # 检测脚本（所有服务 + 主流程）
 ```
 

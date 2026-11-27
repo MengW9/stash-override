@@ -275,7 +275,11 @@ async function testTikTok() {
   }
   const loc = header(r.headers, 'location') || ''
   if (/\/hk\//.test(loc)) return { ok: false, region: 'HK', note: '仅香港' }
-  const m = s.match(/"region":"(\w+)"/)
+  // 实测坑：页面里 "region":"..." 有多个来源，宽松匹配会先命中机房字段——
+  //   "region":"sg-tiktok"（mssdk 上报分组）、"region":"ALISG"（阿里云 IDC），
+  // 真正的用户地区是 app-context 里的严格两字母大写码（如 "region":"US"）。
+  // 因此把上游的 (\w+) 收紧为 [A-Z]{2}，含小写/连字符的机房字段不会误配。
+  const m = s.match(/"region":"([A-Z]{2})"/)
   if (m) return { ok: true, region: m[1].toUpperCase() }
   return { ok: false }
 }
@@ -360,14 +364,20 @@ async function testGemini() {
   return { ok: true, region: two }
 }
 
-// X (Twitter) —— 上游无对应 Provider，按实机探测补充（2026-11-27 实测通过）：
+// X (Twitter) —— 对齐上游 X.go（2026-11-27 实机探测校准）：
 // x.com 托管在 Cloudflare 后面，/cdn-cgi/trace 返回 loc=<出口国家>（实测 loc=SG）。
-// X 没有流媒体式地区封锁，检测意义是「连通性 + 出口落地地区」：
-// 拿到 loc 即判定可用；DNS 污染/连接重置走外层超时=灰色，被风控页拦截则无 loc=红色。
+// 封锁国（CN/IR/MM/KP/RU/TM）、主页是否被 403/WAF 拦截。只报 trace 地区不查
+// 名单会把 CN 出口也标成绿色，属于漏判。
+const X_RESTRICTED = 'CN IR MM KP RU TM'.split(' ')
+
 async function testX() {
   const trace = await GET('https://x.com/cdn-cgi/trace')
   const loc = traceLoc(trace.body)
-  if (!loc) return { ok: false, note: '无法获取地区' }
+  if (!loc) return { ok: false, note: 'trace 异常' }
+  const r = await GET('https://x.com/')
+  if (r.status === 403) return { ok: false, region: loc, note: 'IP 被封' }
+  if (r.status !== 200) return { ok: false, region: loc, note: 'HTTP ' + r.status }
+  if (X_RESTRICTED.includes(loc)) return { ok: false, region: loc, note: '受限·' + loc }
   return { ok: true, region: loc }
 }
 

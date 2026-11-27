@@ -16,7 +16,7 @@
 1. 在 Stash → **覆写** 中添加下面的覆写 URL 并启用：
 
    ```
-   https://raw.githubusercontent.com/Z1rconium/stash-override/main/media-unlock/media-unlock.stoverride
+   https://raw.githubusercontent.com/MengW9/stash-override/main/media-unlock/media-unlock.stoverride
    ```
 
 2. Stash → **策略组页左上角 ☁️ → 远程资源 → 更新**（首次需下载脚本资源），

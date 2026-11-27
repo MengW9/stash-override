@@ -9,7 +9,7 @@
 1. 在 Loon 插件页面添加本插件：
 
    ```text
-   https://raw.githubusercontent.com/Z1rconium/stash-override/main/iepl-whitelist/iepl-whitelist.plugin
+   https://raw.githubusercontent.com/MengW9/stash-override/main/iepl-whitelist/iepl-whitelist.plugin
    ```
 
 2. 打开插件的参数设置，填写：

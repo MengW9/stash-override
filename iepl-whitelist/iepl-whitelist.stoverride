@@ -4,7 +4,7 @@ desc: |-
   每 5 分钟检测一次「直连出口 IP」，不在 IEPL 白名单里就自动添加；
   代理启动时立即检测一次；首页「面板」里的 Tile 显示状态，点击即可手动同步。
   使用前必须先把本文件里带 ★ 的 YOUR_… 占位符改成你自己的（见文件顶部说明）。
-author: 'Z1rconium'
+author: 'MengW9'
 category: '🛡 Network'
 icon: 'checkmark.shield.fill'
 version: '1.2.1'
@@ -59,8 +59,8 @@ script-providers:
   # 可把脚本文件放到自己的服务器，再把下面两个 url 改成你的地址。
   # 更新脚本后把 ?v= 后面的版本号改一下，可强制 Stash 重新下载（脚本按 interval 缓存）。
   iepl-whitelist-cron:
-    url: https://raw.githubusercontent.com/Z1rconium/stash-override/main/iepl-whitelist/iepl-whitelist.js?v=1.2.1
+    url: https://raw.githubusercontent.com/MengW9/stash-override/main/iepl-whitelist/iepl-whitelist.js?v=1.2.1
     interval: 86400
   iepl-whitelist-tile:
-    url: https://raw.githubusercontent.com/Z1rconium/stash-override/main/iepl-whitelist/iepl-whitelist.js?v=1.2.1
+    url: https://raw.githubusercontent.com/MengW9/stash-override/main/iepl-whitelist/iepl-whitelist.js?v=1.2.1
     interval: 86400
